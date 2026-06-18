@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #f0ebe0;
+  color: #1a1714;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    letter-spacing: -0.005em;
+  }
+}
+
+@layer utilities {
+  .font-numeric {
+    font-variant-numeric: tabular-nums;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Torn-paper edge: a ragged clip-path that reads like a hand-torn clipping. */
+  .torn-edge {
+    clip-path: polygon(
+      0% 3%, 4% 0%, 12% 2%, 22% 0%, 33% 2%, 44% 0%, 55% 2%, 66% 0%,
+      77% 2%, 88% 0%, 96% 2%, 100% 4%, 99% 14%, 100% 26%, 98% 38%,
+      100% 50%, 99% 62%, 100% 74%, 98% 86%, 100% 96%, 95% 100%,
+      85% 98%, 74% 100%, 63% 98%, 52% 100%, 41% 98%, 30% 100%,
+      19% 98%, 9% 100%, 2% 97%, 0% 88%, 1% 76%, 0% 64%, 2% 52%,
+      0% 40%, 1% 28%, 0% 16%
+    );
+  }
+
+  .skeleton {
+    background-image: linear-gradient(
+      90deg,
+      rgba(26, 23, 20, 0.04) 0px,
+      rgba(26, 23, 20, 0.1) 120px,
+      rgba(26, 23, 20, 0.04) 240px
+    );
+    background-size: 800px 100%;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Aged paper grain texture layered under content. */
+.paper-grain {
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(26, 23, 20, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(26, 23, 20, 0.035) 0%, transparent 45%),
+    radial-gradient(circle at 50% 90%, rgba(214, 69, 42, 0.03) 0%, transparent 40%);
+}
+
+/* A strip of masking tape laid over a corner. */
+.tape {
+  background: linear-gradient(
+    120deg,
+    rgba(222, 210, 180, 0.75),
+    rgba(238, 230, 208, 0.55)
+  );
+  border-left: 1px solid rgba(255, 255, 255, 0.4);
+  border-right: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 1px 3px rgba(26, 23, 20, 0.15);
+}
+
+/* Rubber-stamp ring frame, slightly irregular. */
+.stamp-ring {
+  border: 2.5px solid currentColor;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px currentColor;
+  mix-blend-mode: multiply;
+}
+
+.thin-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(26, 23, 20, 0.2);
+  border-radius: 999px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
