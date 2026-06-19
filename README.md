@@ -1,18 +1,16 @@
 # RELAY
 
-*A serialized edition. One story, many hands, a single continuity editor who
-never sleeps. Printed on-chain.*
+ONE STORY. MANY HANDS. A CONTINUITY EDITOR THAT NEVER SLEEPS.
+Set from the press at [`0xfA764E0c86cd3A09b2A293f6316bee07428E54aC`](https://explorer-bradbury.genlayer.com/address/0xfA764E0c86cd3A09b2A293f6316bee07428E54aC), first impression [`0xc5e14808`](https://explorer-bradbury.genlayer.com/tx/0xc5e148088766341a9078f4a25ab90d15780ffb00ecf14f0c5fc1366e1e06f5d2).
 
-## Publisher's preface
-
-There is exactly one story. Anyone may write its next passage, but only passages
-that genuinely continue the one before them are bound into the edition. The
-editor is a language model running under GenLayer validator consensus, and its
-ruling is the act of publication itself, not a suggestion a human later applies.
-A passage is judged solely against the current last passage. If it holds, it is
-appended to the single canonical chain. If it strains or breaks continuity, it
-is filed in the rejects and the story does not move. No deposits, no value
-transfer; a contributor pays only the network fee.
+There is exactly one story, and it lives on-chain. Anyone may write its next
+passage, but only passages that genuinely continue the one before them are bound
+into the edition. The editor is a language model running under GenLayer
+validator consensus, and its ruling is the act of publication itself, not a
+suggestion a human later applies. A passage is judged solely against the current
+last passage: if it holds, it is appended to the single canonical chain; if it
+strains or breaks continuity, it is filed in the rejects and the story does not
+move. No deposits, no value transfer; a contributor pays only the network fee.
 
 This edition is unusual in one structural way worth stating plainly: it is a
 SINGLETON. Not a feed of separate posts, not a graph, not a tree. One shared,
@@ -92,11 +90,3 @@ chain directly; an AI write takes a few minutes, and because the installed
 client can raise on the submission receipt while the transaction is live, the
 edition confirms a result by watching whether the canonical length or the
 rejected log grew, not by trusting the write to return.
-
----
-
-The press is open. Contract at
-[`0xfA764E0c86cd3A09b2A293f6316bee07428E54aC`](https://explorer-bradbury.genlayer.com/address/0xfA764E0c86cd3A09b2A293f6316bee07428E54aC),
-first impression struck in transaction
-[`0xc5e148088766341a9078f4a25ab90d15780ffb00ecf14f0c5fc1366e1e06f5d2`](https://explorer-bradbury.genlayer.com/tx/0xc5e148088766341a9078f4a25ab90d15780ffb00ecf14f0c5fc1366e1e06f5d2).
-The full press as the contract runs it is in `contracts/contract.py`.
