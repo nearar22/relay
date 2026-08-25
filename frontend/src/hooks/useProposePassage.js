@@ -23,7 +23,8 @@ function friendlyError(e) {
   if (/LackOfFundForMaxFee|insufficient/i.test(s))
     return 'Wallet balance is below the write fee reserve. Claim test GEN and retry.';
   if (/not been seeded/i.test(s)) return 'The story has not been seeded yet.';
-  if (/at least 20/i.test(s)) return 'A passage must be at least 20 characters.';
+  if (/at least 40/i.test(s)) return 'A passage must be at least 40 characters.';
+  if (/Head changed/i.test(s)) return 'The story advanced. Refresh and review the new head before retrying.';
   if (/rate limit|429/i.test(s)) return 'The network is busy. Wait a moment and retry.';
   return 'The passage could not be proposed. Please retry.';
 }
@@ -44,7 +45,7 @@ export function useProposePassage(onSettled, lifecycle = {}) {
   }, []);
 
   const propose = useCallback(
-    async (account, passage) => {
+    async (account, expectedHeadId, passage) => {
       if (busy.current) return false;
       busy.current = true;
       onStart?.();
@@ -64,11 +65,11 @@ export function useProposePassage(onSettled, lifecycle = {}) {
         hash = await client.writeContract({
           address: CONTRACT_ADDRESS,
           functionName: 'propose_passage',
-          args: [passage],
+          args: [expectedHeadId, passage],
           value: 0n,
         });
       } catch (e) {
-        if (/user rejected|denied|LackOfFundForMaxFee|insufficient|not been seeded|at least 20/i.test(String(e))) {
+        if (/user rejected|denied|LackOfFundForMaxFee|insufficient|not seeded|at least 40|Head changed|already submitted/i.test(String(e))) {
           setState((s) => ({ ...s, phase: 'error', error: friendlyError(e) }));
           busy.current = false;
           onSettle?.();

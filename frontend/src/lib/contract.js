@@ -1,14 +1,14 @@
 import { createClient } from 'genlayer-js';
-import { testnetBradbury } from 'genlayer-js/chains';
+import { studionet } from 'genlayer-js/chains';
 
-export const CONTRACT_ADDRESS = '0xfA764E0c86cd3A09b2A293f6316bee07428E54aC';
-export const DEPLOY_TX = '0xc5e148088766341a9078f4a25ab90d15780ffb00ecf14f0c5fc1366e1e06f5d2';
-export const EXPLORER = 'https://explorer-bradbury.genlayer.com';
-export const FAUCET = 'https://testnet-faucet.genlayer.foundation/';
-export const RPC_URL = 'https://rpc-bradbury.genlayer.com';
-export const NETWORK_NAME = 'Bradbury';
-export const CHAIN_ID = 4221;
-export const CHAIN_ID_HEX = '0x107D';
+export const CONTRACT_ADDRESS = '0xBe8253d2bC95C3EB1FbF27aD35909e5C2dDa2fbC';
+export const DEPLOY_TX = '0x980f510fdacaa1ce8091ebb6b51c3b0fe8cb582990404e12c2e19b36f9e78485';
+export const EXPLORER = 'https://explorer-studio.genlayer.com';
+export const FAUCET = 'https://studio.genlayer.com/';
+export const RPC_URL = 'https://studio.genlayer.com/api';
+export const NETWORK_NAME = 'GenLayer Studio';
+export const CHAIN_ID = 61999;
+export const CHAIN_ID_HEX = '0x' + CHAIN_ID.toString(16);
 
 export const addressUrl = (addr) => `${EXPLORER}/address/${addr}`;
 export const txUrl = (hash) => `${EXPLORER}/tx/${hash}`;
@@ -39,8 +39,12 @@ export const BANDS = {
 
 export const bandOf = (band) => BANDS[String(band)] || BANDS.strained;
 
-export const readClient = createClient({ chain: testnetBradbury });
-export const makeWalletClient = (account) => createClient({ chain: testnetBradbury, account });
+export const readClient = createClient({ chain: studionet });
+export const makeWalletClient = (account, provider) => {
+  const walletProvider = provider || (typeof window !== 'undefined' ? window.ethereum : null);
+  if (!walletProvider) throw new Error('Browser wallet provider is unavailable.');
+  return createClient({ chain: studionet, account, provider: walletProvider });
+};
 
 // Reads can hit transient RPC errors; retry with exponential backoff.
 export async function withRpcRetry(fn, tries = 5) {
@@ -98,6 +102,8 @@ export function normPassage(raw) {
     note: asString(pick(raw, 'note')),
     thread: asString(pick(raw, 'thread')),
     author: asString(pick(raw, 'author')),
+    basedOn: asString(pick(raw, 'basedOn')),
+    validatorAudit: pick(raw, 'validatorAudit') || {},
   };
 }
 
@@ -112,6 +118,8 @@ export function normAttempt(raw) {
     note: asString(pick(raw, 'note')),
     thread: asString(pick(raw, 'thread')),
     author: asString(pick(raw, 'author')),
+    basedOn: asString(pick(raw, 'basedOn')),
+    validatorAudit: pick(raw, 'validatorAudit') || {},
   };
 }
 
@@ -120,6 +128,7 @@ export function normHead(raw) {
     seeded: asBool(pick(raw, 'seeded')),
     title: asString(pick(raw, 'title')),
     head: asString(pick(raw, 'head')),
+    headId: asString(pick(raw, 'headId')),
     length: asNumber(pick(raw, 'length')),
   };
 }

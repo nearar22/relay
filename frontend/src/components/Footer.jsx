@@ -1,5 +1,5 @@
 import { ExternalLink } from 'lucide-react';
-import { CONTRACT_ADDRESS, DEPLOY_TX, EXPLORER, addressUrl, txUrl } from '../lib/contract.js';
+import { CONTRACT_ADDRESS, DEPLOY_TX, EXPLORER, NETWORK_NAME, addressUrl, txUrl } from '../lib/contract.js';
 import { shortAddr } from '../lib/format.js';
 
 // Footer carries the contract identity and explorer links.
@@ -54,7 +54,7 @@ export default function Footer() {
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 text-ink transition hover:text-vermilion"
                 >
-                  Bradbury
+                  {NETWORK_NAME}
                   <ExternalLink size={12} />
                 </a>
               </dd>

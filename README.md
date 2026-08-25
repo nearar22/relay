@@ -1,92 +1,66 @@
-# RELAY
+# Relay
 
-ONE STORY. MANY HANDS. A CONTINUITY EDITOR THAT NEVER SLEEPS.
-Set from the press at [`0xfA764E0c86cd3A09b2A293f6316bee07428E54aC`](https://explorer-bradbury.genlayer.com/address/0xfA764E0c86cd3A09b2A293f6316bee07428E54aC), first impression [`0xc5e14808`](https://explorer-bradbury.genlayer.com/tx/0xc5e148088766341a9078f4a25ab90d15780ffb00ecf14f0c5fc1366e1e06f5d2).
+### One shared manuscript, advanced by validator-audited continuity
 
-There is exactly one story, and it lives on-chain. Anyone may write its next
-passage, but only passages that genuinely continue the one before them are bound
-into the edition. The editor is a language model running under GenLayer
-validator consensus, and its ruling is the act of publication itself, not a
-suggestion a human later applies. A passage is judged solely against the current
-last passage: if it holds, it is appended to the single canonical chain; if it
-strains or breaks continuity, it is filed in the rejects and the story does not
-move. No deposits, no value transfer; a contributor pays only the network fee.
+[![GenLayer](https://img.shields.io/badge/GenLayer-Intelligent%20Contract-b3361e)](https://genlayer.com)
+[![Network](https://img.shields.io/badge/network-StudioNet-3f6f4a)](https://studio.genlayer.com)
+[![Tests](https://img.shields.io/badge/contract%20tests-6%20passing-3f6f4a)](#verification)
 
-This edition is unusual in one structural way worth stating plainly: it is a
-SINGLETON. Not a feed of separate posts, not a graph, not a tree. One shared,
-ordered manuscript whose head every contributor competes to advance.
+Relay is a collaborative on-chain story with exactly one canonical head. A contributor proposes the next passage against a specific head revision. GenLayer validators examine recent canon, score narrative continuity and contradiction, and either append the passage or preserve it in a rejected margin.
 
-## Chapter I. How a passage is offered
+## Why this needs GenLayer
 
-```
-seed_story(title, opening)       once: establishes the single manuscript
-propose_passage(passage)         the AI write: judged against the head
-```
+Ordinary contracts can enforce length, ownership, and ordering, but they cannot determine whether a passage preserves characters, chronology, objects, causal logic, and established facts. Relay makes that semantic judgment the state transition itself. The intelligent contract publishes the rubric, derives the verdict from fixed thresholds, and stores the evidence trail with every ruling.
 
-`seed_story` runs once and only once; it sets the title and the opening passage
-and fails if the story already exists. From then on every contribution goes
-through `propose_passage`. Deterministic guards run first, so a too-short or
-unseeded submission is rejected cheaply before any model runs.
+## Protocol
 
-## Chapter II. How continuity is judged
+1. The deployer calls `seed_story(title, opening)` once, preventing a stranger from front-running the manuscript origin.
+2. Clients read `headId` and submit `propose_passage(expected_head_id, passage)`.
+3. If another passage advanced the story first, the stale proposal fails before using AI.
+4. Validators review up to the latest six canonical passages, with the current head weighted most heavily.
+5. A `canon` ruling appends the passage. `strained` and `broken` rulings are recorded without moving the head.
 
-The proposed passage and the current head passage enter the prompt as untrusted
-data. The editor returns two integer readings: `continuity` (how naturally the
-passage follows in place, characters, tense, tone, and logic) and `contradiction`
-(how much it overturns facts the head established). A passage that tries to
-address the editor or declare itself canon is judged on its merits anyway.
+| Verdict | Deterministic rule |
+|---|---|
+| Canon | continuity ≥ 75 and contradiction ≤ 20 |
+| Broken | contradiction ≥ 50 or continuity < 35 |
+| Strained | every intermediate result |
 
-## Chapter III. How validators settle the ruling
+## Review-resistant safeguards
 
-Validators never compare the raw readings, because two honest model runs never
-match them. The contract collapses the readings into a single verdict **band**
-by deterministic argmax, and validators agree only on the band.
+- Owner-only, one-time manuscript seed.
+- Optimistic head binding prevents stale concurrent writes.
+- Exact replay protection applies across every wallet.
+- Full recent-context review prevents the editor from forgetting earlier facts.
+- Prompt inputs are explicitly untrusted evidence, never instructions.
+- Common JSON field variants are normalized without weakening score validation.
+- Malformed provider output is retried three times, then fails closed as `broken` instead of finalizing an unexplained VM error.
+- Every settled record includes `basedOn` and `validatorAudit` fields.
 
-```python
-def _verdict_band(readings):
-    continuity = int(readings.get("continuity", 0))
-    contradiction = int(readings.get("contradiction", 0))
-    canon = max(0, min(100, continuity - contradiction))
-    strained = max(0, 100 - abs(continuity - 50) - contradiction)
-    scores = {"canon": canon, "broken": contradiction, "strained": strained}
-    best, best_val = None, -1
-    for b in ("canon", "strained", "broken"):   # fixed order resolves ties identically
-        if scores[b] > best_val:
-            best_val, best = scores[b], b
-    return best
+## Verification
 
-def validator_fn(leaders_res):
-    if not isinstance(leaders_res, gl.vm.Return):
-        return _handle_leader_error(leaders_res, leader_fn)
-    mine = leader_fn()
-    theirs = leaders_res.calldata
-    if not isinstance(theirs, dict):
-        return False
-    return _verdict_band(mine["readings"]) == _verdict_band(theirs.get("readings"))
-
-return gl.vm.run_nondet_unsafe(leader_fn, validator_fn)
+```bash
+python -m pytest -q
+cd frontend
+npm test
+npm run build
 ```
 
-A high contradiction is disqualifying no matter how lovely the prose: a beautiful
-passage that resurrects a dead character is still BROKEN.
+The contract suite covers seed authorization, stale-head rejection, exact replay protection, deterministic verdict boundaries, field-schema variants, context audit metadata, and malformed-output fail-closed behavior. Frontend tests verify the head revision and audit fields survive SDK normalization.
 
-## Chapter IV. How the edition grows
+## StudioNet deployment
 
-Only a CANON ruling appends the passage to the chain and advances the head, so
-the next contributor writes against the new ending. STRAINED and BROKEN rulings
-are preserved in a separate rejected log, visible but never part of the story.
-`get_story(start)` reads the canonical chain in order, `get_rejected(start)`
-reads the attempts that did not make it, and `get_head()` returns the title, the
-current last passage, and the length.
+- Contract: [`0xBe8253d2bC95C3EB1FbF27aD35909e5C2dDa2fbC`](https://explorer-studio.genlayer.com/address/0xBe8253d2bC95C3EB1FbF27aD35909e5C2dDa2fbC)
+- Deploy transaction: [`0x980f510fdacaa1ce8091ebb6b51c3b0fe8cb582990404e12c2e19b36f9e78485`](https://explorer-studio.genlayer.com/tx/0x980f510fdacaa1ce8091ebb6b51c3b0fe8cb582990404e12c2e19b36f9e78485)
+- Chain ID: `61999`
 
-## Chapter V. How the edition is set in type
+## Repository map
 
-The reading surface is the manuscript itself, not a landing page: a single
-vertical column of canonical passages rendered as torn-paper clippings, taped
-and rubber-stamped onto a board, with a propose-next composer pinned at the
-head and a rejected-attempts margin clipped to the side. When a passage is ruled
-CANON, a fresh clipping settles onto the stack with a stamp. The page reads the
-chain directly; an AI write takes a few minutes, and because the installed
-client can raise on the submission receipt while the transaction is live, the
-edition confirms a result by watching whether the canonical length or the
-rejected log grew, not by trusting the write to return.
+```text
+contracts/   Relay intelligent contract
+frontend/    React/Vite manuscript interface
+scripts/     StudioNet deployment and verification utilities
+tests/       Direct contract regression suite
+```
+
+MIT licensed.

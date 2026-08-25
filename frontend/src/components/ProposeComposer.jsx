@@ -5,12 +5,12 @@ import ConsensusStage from './ConsensusStage.jsx';
 import StampResult from './StampResult.jsx';
 
 const MAX_PASSAGE = 600;
-const MIN_PASSAGE = 20;
+const MIN_PASSAGE = 40;
 
 // Pinned at the head of the reel. Composes the next passage. Validation,
 // char counter, confirm dialog, and double-submit prevention are all here.
 // The consensus stage and the ruling render inline above the field.
-export default function ProposeComposer({ wallet, headText, propose, state, reset, busy }) {
+export default function ProposeComposer({ wallet, headText, headId, propose, state, reset, busy }) {
   const [text, setText] = useState('');
   const [confirm, setConfirm] = useState(false);
 
@@ -22,7 +22,7 @@ export default function ProposeComposer({ wallet, headText, propose, state, rese
 
   const submit = async () => {
     setConfirm(false);
-    const ok = await propose(wallet.address, trimmed);
+    const ok = await propose(wallet.address, headId, trimmed);
     if (ok) setText('');
   };
 
@@ -39,8 +39,8 @@ export default function ProposeComposer({ wallet, headText, propose, state, rese
           <h2 className="font-display text-xl text-ink">Propose the next passage</h2>
         </div>
         <p className="mb-4 text-sm leading-relaxed text-ink-soft">
-          Continue directly from the head. The editor judges only against the most recent canonical
-          passage. Contradict it and the passage is clipped aside, not appended.
+          Continue from the current head. Validators check the latest six canonical passages, and
+          your write is bound to this exact head so a concurrent update cannot silently overtake it.
         </p>
 
         {(working || state.phase === 'canon' || state.phase === 'rejected') && (

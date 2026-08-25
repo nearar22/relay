@@ -4,7 +4,7 @@ import ConfirmDialog from './ui/ConfirmDialog.jsx';
 
 const MAX_TITLE = 100;
 const MAX_OPENING = 600;
-const MIN_OPENING = 20;
+const MIN_OPENING = 40;
 
 // Shown only when the story has not been seeded. Seeds the single story once.
 export default function SeedComposer({ wallet, seed, state, reset, busy }) {

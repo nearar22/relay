@@ -1,4 +1,7 @@
 {
-  "tx": "0xc5e148088766341a9078f4a25ab90d15780ffb00ecf14f0c5fc1366e1e06f5d2",
-  "address": "0xfA764E0c86cd3A09b2A293f6316bee07428E54aC"
+  "network": "studionet",
+  "chainId": 61999,
+  "tx": "0x980f510fdacaa1ce8091ebb6b51c3b0fe8cb582990404e12c2e19b36f9e78485",
+  "address": "0xBe8253d2bC95C3EB1FbF27aD35909e5C2dDa2fbC",
+  "explorer": "https://explorer-studio.genlayer.com"
 }

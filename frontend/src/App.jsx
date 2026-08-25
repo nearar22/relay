@@ -94,14 +94,14 @@ function RelayApp() {
   const proposeHook = useProposePassage(onProposeSettled, writeLifecycle);
 
   const propose = useCallback(
-    async (account, passage) => {
+    async (account, headId, passage) => {
       proposeToastId.current = toast.push({
         kind: 'loading',
         title: 'Editor reading your passage',
         message: 'Consensus can take one to five minutes. You can keep watching the reel.',
         duration: 0,
       });
-      const ok = await proposeHook.propose(account, passage);
+      const ok = await proposeHook.propose(account, headId, passage);
       if (!ok && proposeToastId.current) {
         toast.update(proposeToastId.current, {
           kind: 'error',
@@ -156,6 +156,7 @@ function RelayApp() {
                   <ProposeComposer
                     wallet={wallet}
                     headText={relay.head?.head}
+                    headId={relay.head?.headId}
                     propose={propose}
                     state={proposeHook.state}
                     reset={proposeHook.reset}
