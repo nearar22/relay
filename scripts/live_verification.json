@@ -1,0 +1,70 @@
+{
+  "contract": "0x23f4Ac6939Bc768C14461854aaEC9174d0929259",
+  "wallets": {
+    "owner": "0x1d103a2c34aDFAcD1f5fAC54B80caB2776265a7e",
+    "contributor": "0x5f37cEc7B4aC9081Bc83F28f4a033a8a6F3BA853"
+  },
+  "transactions": {
+    "seed": {
+      "hash": "0xbd0c9011cc92258d467b8bf18c3112ad2e5cb6d5078c09b2f1a2ca1ba45f5980",
+      "status": "ACCEPTED"
+    },
+    "canon": {
+      "hash": "0x39850afc43b935384ee97d081c19b4ffb37583d3433108615154066c249b4a1e",
+      "status": "ACCEPTED"
+    },
+    "stale": {
+      "hash": "0x8c7467c31a1467b43b851a2c84e4e55b138111ef0ea33fec9a66f04d8873390f",
+      "status": "ACCEPTED"
+    }
+  },
+  "story": [
+    {
+      "author": "0x1d103a2c34adfacd1f5fac54b80cab2776265a7e",
+      "band": "canon",
+      "basedOn": "",
+      "continuity": 100,
+      "contradiction": 0,
+      "id": "p-1",
+      "index": 1,
+      "note": "The immutable opening of the shared manuscript.",
+      "text": "At midnight Mara found the brass compass turning toward the sealed north door, though no wind moved in the corridor.",
+      "thread": "origin",
+      "validatorAudit": {
+        "mode": "deterministic seed"
+      }
+    },
+    {
+      "author": "0x5f37cec7b4ac9081bc83f28f4a033a8a6f3ba853",
+      "band": "canon",
+      "basedOn": "p-1",
+      "continuity": 90,
+      "contradiction": 5,
+      "id": "p-2",
+      "index": 2,
+      "note": "Proposed passage directly extends the discovery of the compass's anomalous behavior (turning toward the north door) with a logical next action (pressing the compass against the door) and a plausible consequence (hidden gears activating). The tone and tense remain consistent with the canon passage.",
+      "text": "Mara pressed the compass against the north door. Hidden gears answered, and a thin line of blue light opened around the frame.",
+      "thread": "Mara's interaction with the brass compass and its connection to the north door",
+      "validatorAudit": {
+        "contextWindow": 1,
+        "headBound": "p-1",
+        "mode": "non-comparative",
+        "narrativeFacts": "checked",
+        "thresholds": "checked"
+      }
+    }
+  ],
+  "stats": {
+    "attempts": 1,
+    "canon": 2,
+    "rejected": 0,
+    "seeded": true
+  },
+  "assertions": {
+    "ownerSeeded": true,
+    "canonBoundToExactHead": true,
+    "staleProposalNoStateChange": true,
+    "sixPassageContextAudit": true,
+    "thresholdsAudited": true
+  }
+}

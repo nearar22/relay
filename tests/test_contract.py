@@ -8,7 +8,7 @@ def deploy(vm, factory, owner):
 
 def consensus(contract, monkeypatch):
     module = sys.modules[contract.__class__.__module__]
-    monkeypatch.setattr(module.gl.eq_principle, "prompt_non_comparative", lambda fn, **kw: fn())
+    monkeypatch.setattr(module.gl.vm, "run_nondet_unsafe", lambda leader, validator: leader())
 
 def mock(vm, continuity, contradiction):
     vm.mock_llm("RELAY CONTINUITY EDITOR", json.dumps({"continuity":continuity,

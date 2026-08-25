@@ -4,6 +4,8 @@
 
 [![GenLayer](https://img.shields.io/badge/GenLayer-Intelligent%20Contract-b3361e)](https://genlayer.com)
 [![Network](https://img.shields.io/badge/network-StudioNet-3f6f4a)](https://studio.genlayer.com)
+
+**Live app:** https://relay-1om.pages.dev
 [![Tests](https://img.shields.io/badge/contract%20tests-6%20passing-3f6f4a)](#verification)
 
 Relay is a collaborative on-chain story with exactly one canonical head. A contributor proposes the next passage against a specific head revision. GenLayer validators examine recent canon, score narrative continuity and contradiction, and either append the passage or preserve it in a rejected margin.
@@ -50,8 +52,8 @@ The contract suite covers seed authorization, stale-head rejection, exact replay
 
 ## StudioNet deployment
 
-- Contract: [`0xBe8253d2bC95C3EB1FbF27aD35909e5C2dDa2fbC`](https://explorer-studio.genlayer.com/address/0xBe8253d2bC95C3EB1FbF27aD35909e5C2dDa2fbC)
-- Deploy transaction: [`0x980f510fdacaa1ce8091ebb6b51c3b0fe8cb582990404e12c2e19b36f9e78485`](https://explorer-studio.genlayer.com/tx/0x980f510fdacaa1ce8091ebb6b51c3b0fe8cb582990404e12c2e19b36f9e78485)
+- Contract: [`0x23f4Ac6939Bc768C14461854aaEC9174d0929259`](https://explorer-studio.genlayer.com/address/0x23f4Ac6939Bc768C14461854aaEC9174d0929259)
+- Deploy transaction: [`0x9f26caa0048b39e57e672a0f6657d83c4f3d13878ef84a80abab748590256806`](https://explorer-studio.genlayer.com/tx/0x9f26caa0048b39e57e672a0f6657d83c4f3d13878ef84a80abab748590256806)
 - Chain ID: `61999`
 
 ## Repository map
