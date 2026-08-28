@@ -1,7 +1,7 @@
 {
   "network": "studionet",
   "chainId": 61999,
-  "tx": "0x9f26caa0048b39e57e672a0f6657d83c4f3d13878ef84a80abab748590256806",
-  "address": "0x23f4Ac6939Bc768C14461854aaEC9174d0929259",
+  "tx": "0x04f6b517e1e3722296644b4ee7ec9c8f414060bd36b67ddde9e9d3b4602d6b89",
+  "address": "0xbbb63F8eB0F6864038fE8FeE56A292c828216d8F",
   "explorer": "https://explorer-studio.genlayer.com"
 }

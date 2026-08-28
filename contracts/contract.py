@@ -122,6 +122,8 @@ class Relay(gl.Contract):
                 theirs["band"] in ("canon", "strained", "broken")
                 and theirs["band"] == _band(theirs["continuity"], theirs["contradiction"])
                 and mine["band"] == theirs["band"]
+                and abs(mine["continuity"] - theirs["continuity"]) <= 15
+                and abs(mine["contradiction"] - theirs["contradiction"]) <= 15
             )
 
         return gl.vm.run_nondet_unsafe(create, validate)
@@ -155,8 +157,9 @@ class Relay(gl.Contract):
             raise gl.vm.UserError(ERR_EXPECTED + " This exact passage was already submitted")
         self.seen_text[key] = True
         result = self._judge(text); self.total_attempts += u256(1)
-        audit = {"mode":"non-comparative","contextWindow":min(CONTEXT,len(self.canon_ids)),
-                 "headBound":current_head,"thresholds":"checked","narrativeFacts":"checked"}
+        audit = {"mode":"independent-score-consensus","contextWindow":min(CONTEXT,len(self.canon_ids)),
+                 "headBound":current_head,"thresholds":"deterministically-derived",
+                 "narrativeFacts":"validator-reviewed","scoreTolerance":15}
         if result["band"] == "canon":
             seq = len(self.canon_ids) + 1; item_id = "p-" + str(seq)
             record = {"id":item_id,"index":seq,"text":text,"author":gl.message.sender_address.as_hex.lower(),

@@ -29,7 +29,8 @@ def test_canon_uses_expected_head_and_audit(direct_vm, direct_deploy, direct_ali
     consensus(contract,monkeypatch); direct_vm.sender = direct_bob; mock(direct_vm,80,10)
     result = contract.propose_passage("p-1","Mara pressed the compass to the lock and heard hidden gears wake behind the north door.")
     assert result["accepted"] and result["passage"]["basedOn"] == "p-1"
-    assert result["passage"]["validatorAudit"]["narrativeFacts"] == "checked"
+    assert result["passage"]["validatorAudit"]["narrativeFacts"] == "validator-reviewed"
+    assert result["passage"]["validatorAudit"]["scoreTolerance"] == 15
     assert contract.get_head()["headId"] == "p-2"
 
 def test_bands_and_replay_protection(direct_vm, direct_deploy, direct_alice, direct_bob, monkeypatch):

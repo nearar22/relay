@@ -37,7 +37,7 @@ Ordinary contracts can enforce length, ownership, and ordering, but they cannot 
 - Prompt inputs are explicitly untrusted evidence, never instructions.
 - Common JSON field variants are normalized without weakening score validation.
 - Malformed provider output is retried three times, then fails closed as `broken` instead of finalizing an unexplained VM error.
-- Every settled record includes `basedOn` and `validatorAudit` fields.
+- Every settled record includes `basedOn` and an honest `validatorAudit`: validators independently agree on the verdict band and both numeric axes within 15 points; the band is derived deterministically.
 
 ## Verification
 
@@ -52,7 +52,7 @@ The contract suite covers seed authorization, stale-head rejection, exact replay
 
 ## StudioNet deployment
 
-- Contract: [`0x23f4Ac6939Bc768C14461854aaEC9174d0929259`](https://explorer-studio.genlayer.com/address/0x23f4Ac6939Bc768C14461854aaEC9174d0929259)
+- Contract: [`0xbbb63F8eB0F6864038fE8FeE56A292c828216d8F`](https://explorer-studio.genlayer.com/address/0xbbb63F8eB0F6864038fE8FeE56A292c828216d8F)
 - Deploy transaction: [`0x9f26caa0048b39e57e672a0f6657d83c4f3d13878ef84a80abab748590256806`](https://explorer-studio.genlayer.com/tx/0x9f26caa0048b39e57e672a0f6657d83c4f3d13878ef84a80abab748590256806)
 - Chain ID: `61999`
 

@@ -1,8 +1,8 @@
 import { createClient } from 'genlayer-js';
 import { studionet } from 'genlayer-js/chains';
 
-export const CONTRACT_ADDRESS = '0x23f4Ac6939Bc768C14461854aaEC9174d0929259';
-export const DEPLOY_TX = '0x9f26caa0048b39e57e672a0f6657d83c4f3d13878ef84a80abab748590256806';
+export const CONTRACT_ADDRESS = '0xbbb63F8eB0F6864038fE8FeE56A292c828216d8F';
+export const DEPLOY_TX = '0x04f6b517e1e3722296644b4ee7ec9c8f414060bd36b67ddde9e9d3b4602d6b89';
 export const EXPLORER = 'https://explorer-studio.genlayer.com';
 export const FAUCET = 'https://studio.genlayer.com/';
 export const RPC_URL = 'https://studio.genlayer.com/api';
